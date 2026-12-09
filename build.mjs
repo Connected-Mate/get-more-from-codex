@@ -9,7 +9,7 @@ import { writeFileSync, mkdirSync, existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { t, SITE_URL, GPTIMAGE_REPO, ROUTES, AGENTS } from "./content/site.mjs";
+import { t, SITE_URL, GPTIMAGE_REPO, STUDIO_REPO, ROUTES, AGENTS } from "./content/site.mjs";
 import { gptvoice as RAW } from "./content/gptvoice.mjs";
 
 // Entries flagged `hidden` stay in the data file but never reach the page.
@@ -71,6 +71,7 @@ const IMG = {
   hero: { w: [800, 1200, 1774], ratio: [1774, 887] },
   mascot: { w: [360, 720], ratio: [1074, 1014] },
   voice: { w: [360, 720], ratio: [974, 994] },
+  studio: { w: [360, 720], ratio: [1114, 1014] },
   "story-1": { w: [640, 1000, 1600], ratio: [1600, 900] },
   "story-2": { w: [640, 1000, 1600], ratio: [1600, 900] },
   "story-3": { w: [640, 1000, 1600], ratio: [1600, 900] },
@@ -319,6 +320,7 @@ ${body}
     <ul class="foot-links">
       <li><a href="${GPTIMAGE_REPO}">${esc(L.footer.gptimage)}</a></li>
       ${V.repo ? `<li><a href="${attr(V.repo)}">${esc(L.footer.gptvoice)}</a></li>` : ""}
+      <li><a href="${STUDIO_REPO}">${esc(L.footer.studio)}</a></li>
       <li><a href="#top">${esc(L.footer.top)}</a></li>
     </ul>
   </div>
@@ -386,16 +388,18 @@ function home(lang) {
   <div class="wrap">
     <div class="sec-head"><p class="kicker">${esc(P.products.kicker)}</p><h2 id="products-h">${esc(P.products.h2)}</h2></div>
     <div class="product-grid">
-      ${["images", "voices"].map((k) => {
+      ${["images", "voices", "studio"].map((k) => {
         const p = P.products[k];
-        const badge = k === "images" ? L.common.badge.available : L.common.badge[V.status];
+        const badge = k === "voices" ? L.common.badge[V.status] : L.common.badge.available;
+        const art = { images: "mascot", voices: "voice", studio: "studio" }[k];
+        const link = k === "studio" ? STUDIO_REPO : href(path, k, lang);
         return `<article class="product" aria-labelledby="pr-${k}">
-        ${picture(base, k === "images" ? "mascot" : "voice", "", "(min-width: 900px) 200px, 40vw", { cls: "product-art" })}
+        ${picture(base, art, "", "(min-width: 900px) 200px, 40vw", { cls: "product-art" })}
         <div class="product-body">
-          <div class="tool-title"><h3 id="pr-${k}">${esc(p.h)}</h3><span class="badge ${k === "images" || V.status !== "development" ? "is-live" : "is-soon"}">${esc(badge)}</span></div>
+          <div class="tool-title"><h3 id="pr-${k}">${esc(p.h)}</h3><span class="badge ${k !== "voices" || V.status !== "development" ? "is-live" : "is-soon"}">${esc(badge)}</span></div>
           <p>${esc(p.p)}</p>
           <ul class="feat">${p.points.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
-          <a class="btn ghost" href="${href(path, k, lang)}">${esc(p.cta)} <span aria-hidden="true">→</span></a>
+          <a class="btn ghost" href="${link}">${esc(p.cta)} <span aria-hidden="true">→</span></a>
         </div>
       </article>`;
       }).join("\n      ")}

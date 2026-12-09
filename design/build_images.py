@@ -21,6 +21,7 @@ JOBS = {
     "hero": ("hero.png", None, [800, 1200, 1774]),
     "mascot": ("mascot.png", (120, 120, 1254 - 60, 1254 - 120), [360, 720]),
     "voice": ("voice-bot.png", (140, 140, 1254 - 140, 1254 - 120), [360, 720]),
+    "studio": ("studio-bot.png", (80, 120, 1254 - 60, 1254 - 120), [360, 720]),
     # 16:9 crops; story-1 crop also removes a stray mark bottom-right
     "story-1": ("story-1.png", (0, 0, 1600, 900), [640, 1000, 1600]),
     "story-2": ("story-2.png", (36, 20, 1636, 920), [640, 1000, 1600]),

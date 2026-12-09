@@ -6,6 +6,7 @@
 export const SITE_URL = "https://connected-mate.github.io/get-more-from-codex/";
 
 export const GPTIMAGE_REPO = "https://github.com/Connected-Mate/gptimage";
+export const STUDIO_REPO = "https://github.com/Connected-Mate/gptimage-studio";
 
 // Page slugs per language (relative to the site root).
 export const ROUTES = {
@@ -97,8 +98,8 @@ export const t = {
         ],
       },
       products: {
-        kicker: "Two tools",
-        h2: "One for pictures, one for voices",
+        kicker: "Three tools",
+        h2: "One for pictures, one for voices, one studio",
         images: {
           h: "GPTImage",
           p: "Logos, illustrations, mockups, banners, storyboards. Your agent generates them with GPT Image 2 and saves them in your project.",
@@ -110,6 +111,12 @@ export const t = {
           p: "Voice-overs for motion design, explainers, ads and podcasts. 10 voices, emotions, whispers and laughs, subtitles included.",
           points: ["10 voices, English and French", "Read word for word", "MP3 or WAV plus subtitles"],
           cta: "Discover GPTVoice",
+        },
+        studio: {
+          h: "GPT Image Studio",
+          p: "A local image studio on your computer: a gallery of everything you made, your reference images and a whiteboard, with GPT Image on your ChatGPT plan.",
+          points: ["Works on its own", "Sees the images GPTImage made", "Your agent can reuse the studio’s images"],
+          cta: "GPT Image Studio on GitHub",
         },
       },
       agents: {
@@ -187,7 +194,7 @@ export const t = {
           "Works from your reference images: style samples, brand assets, sketches. It keeps them in a <code>references/</code> folder so each new image gets better.",
           "Any size up to 3840 px on the long edge: square, landscape or portrait.",
           "Never overwrites a file. Each new version is saved next to the last one.",
-          "Three tools for your agent: <code>generate_image</code>, <code>list_references</code>, <code>image_auth_status</code>. Plus a one-line terminal command.",
+          "Four tools for your agent: <code>generate_image</code>, <code>list_references</code>, <code>recent_images</code>, <code>image_auth_status</code>. Plus a one-line terminal command.",
         ],
         example: "Generate a watercolor red fox in snow and save it to fox.png using the gptimage tool.",
         install: ["git clone https://github.com/Connected-Mate/gptimage.git", "cd gptimage", "npm install", "./install.sh"],
@@ -338,6 +345,7 @@ export const t = {
       legal: "Not affiliated with OpenAI, Anthropic or Anysphere. ChatGPT, Codex and GPT Image are trademarks of OpenAI; Claude and Claude Code of Anthropic; Cursor of Anysphere.",
       gptimage: "GPTImage on GitHub",
       gptvoice: "GPTVoice on GitHub",
+      studio: "GPT Image Studio on GitHub",
       top: "Back to top",
     },
 
@@ -422,8 +430,8 @@ export const t = {
         ],
       },
       products: {
-        kicker: "Deux outils",
-        h2: "Un pour les images, un pour les voix",
+        kicker: "Trois outils",
+        h2: "Un pour les images, un pour les voix, un studio",
         images: {
           h: "GPTImage",
           p: "Logos, illustrations, maquettes, bannières, storyboards. Votre agent les génère avec GPT Image 2 et les range dans votre projet.",
@@ -435,6 +443,12 @@ export const t = {
           p: "Des voix off pour le motion design, les vidéos explicatives, les pubs et les podcasts. 10 voix, émotions, chuchotements et rires, sous-titres compris.",
           points: ["10 voix, en anglais et en français", "Lu mot pour mot", "MP3 ou WAV, plus les sous-titres"],
           cta: "Découvrir GPTVoice",
+        },
+        studio: {
+          h: "GPT Image Studio",
+          p: "Un studio d’images sur votre ordinateur : la galerie de tout ce que vous avez fait, vos images de référence et un tableau blanc, avec GPT Image sur votre abonnement ChatGPT.",
+          points: ["Fonctionne seul", "Voit les images faites par GPTImage", "Votre agent peut reprendre les images du studio"],
+          cta: "GPT Image Studio sur GitHub",
         },
       },
       agents: {
@@ -512,7 +526,7 @@ export const t = {
           "Part de vos images de référence : styles, éléments de marque, croquis. Il les range dans un dossier <code>references/</code> pour que chaque nouvelle image soit meilleure.",
           "Toutes les tailles jusqu’à 3840 px sur le grand côté : carré, paysage ou portrait.",
           "N’écrase jamais un fichier. Chaque nouvelle version est enregistrée à côté de la précédente.",
-          "Trois outils pour votre agent : <code>generate_image</code>, <code>list_references</code>, <code>image_auth_status</code>. Et une commande de terminal en une ligne.",
+          "Quatre outils pour votre agent : <code>generate_image</code>, <code>list_references</code>, <code>recent_images</code>, <code>image_auth_status</code>. Et une commande de terminal en une ligne.",
         ],
         example: "Génère un renard roux à l’aquarelle dans la neige et enregistre-le dans renard.png avec l’outil gptimage.",
         install: ["git clone https://github.com/Connected-Mate/gptimage.git", "cd gptimage", "npm install", "./install.sh"],
@@ -663,6 +677,7 @@ export const t = {
       legal: "Aucun lien avec OpenAI, Anthropic ou Anysphere. ChatGPT, Codex et GPT Image sont des marques d’OpenAI ; Claude et Claude Code d’Anthropic ; Cursor d’Anysphere.",
       gptimage: "GPTImage sur GitHub",
       gptvoice: "GPTVoice sur GitHub",
+      studio: "GPT Image Studio sur GitHub",
       top: "Retour en haut",
     },
 
